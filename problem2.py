@@ -3,8 +3,17 @@ Problem 2: Dictionary Operations and Nested Structures
 Practice working with Python dictionaries - creating, accessing, modifying, and nesting them.
 """
 
-
 def create_student_record(name, age, major, gpa):
+
+    student_record = {
+        "name" : name,
+        "age" : age,
+        "major" : major,
+        "gpa" : gpa
+
+    }
+    return student_record
+
     """
     Create a student record as a dictionary.
 
@@ -26,7 +35,9 @@ def create_student_record(name, age, major, gpa):
     pass
 
 
-def get_value_safely(dictionary, key, default=None):
+def get_value_safely(dictionary, key, default=None): #function that can check safely if a key exists
+    return dictionary.get(key, default)
+
     """
     Get a value from a dictionary safely, returning default if key doesn't exist.
 
@@ -51,6 +62,14 @@ def get_value_safely(dictionary, key, default=None):
 
 
 def merge_dictionaries(dict1, dict2):
+
+    merged = dict1 | dict2
+    return merged
+
+    #chat: 
+    # merged = dict1.copy()
+    # merged.update(dict2)
+    # return merged
     """
     Merge two dictionaries. If keys conflict, dict2's values take precedence.
 
@@ -69,8 +88,21 @@ def merge_dictionaries(dict1, dict2):
     # Create a new dictionary with items from both
     pass
 
-
 def count_word_frequency(text):
+    import string
+    text = text.lower()
+
+    for char in string.punctuation:
+        text = text.replace(char, "")
+
+    words = text.split()
+    
+    freq = {}
+
+    for word in words:
+        freq[word] = freq.get(word,0) + 1 #Goes through each word..get(word, 0) looks for that word’s current count (0 if not found).Adds 1 to it. Saves it back into the dictionary.
+    return freq
+
     """
     Count the frequency of each word in a text string.
     Convert to lowercase and ignore punctuation.
@@ -95,6 +127,7 @@ def count_word_frequency(text):
 
 
 def invert_dictionary(dictionary):
+    return {value : key  for key, value in dictionary.items()} #.items on a dicitonary, python gives all the pairs inside it. For every key k and value v in the old dictionary, create a new pair in the new dictionary, but flip them: make the value become the key, and the key become the value
     """
     Invert a dictionary (swap keys and values).
     Assume all values are unique.
@@ -115,6 +148,8 @@ def invert_dictionary(dictionary):
 
 
 def filter_dictionary(dictionary, keys_to_keep):
+    return{k : dictionary[k] for k in keys_to_keep if k in dictionary} #value is dictionary[k] → meaning “take the value that corresponds to that key in the original dictionary”
+
     """
     Create a new dictionary with only the specified keys.
 
@@ -135,6 +170,15 @@ def filter_dictionary(dictionary, keys_to_keep):
 
 
 def group_by_first_letter(words):
+
+    group = {}
+    
+    for word in words: #loops through everyword in the input list
+        first = word[0] #takes first charcter of current word
+        group.setdefault(first, []).append(word)
+        # grouped.setdefault(first, []) looks for key first, if exist reutnrs to existing list, if not : creates grouped[first] = [] and returns that new empty list, append(word) adds current word to that list
+    return group
+
     """
     Group words by their first letter.
 
@@ -157,6 +201,21 @@ def group_by_first_letter(words):
 
 
 def calculate_grades_average(students):
+
+    averages = {}
+
+    for name, grades in students.items():
+         
+        if grades: #check if grades is non empty
+            avg = round(sum(grades) / len(grades), 2) #rounds to two decimals
+
+        else: #if list empty
+            avg = 0
+        averages[name] = avg
+
+    return averages
+
+
     """
     Calculate the average grade for each student.
 
@@ -182,6 +241,18 @@ def calculate_grades_average(students):
 
 
 def nested_dict_access(data, keys):
+
+    current = data
+
+    for key in keys:
+
+        if isinstance(current, dict) and key in current:
+            current = current[key]
+
+        else:
+            return None
+               
+    return current
     """
     Access a nested dictionary using a list of keys.
     Return None if any key doesn't exist.

@@ -3,9 +3,19 @@ Problem 3: Mini Contact Manager
 Build a simple contact manager using lists and dictionaries.
 Practice combining data structures and writing functions.
 """
-
+# contact (singular) is a dictionary describing one person
+# contacts (plural) is a list of those dictionaries
 
 def create_contact(name, phone, email=""):
+    contact = {
+
+    "name" : name,
+    "phone" : phone, 
+    "email" : email
+    }
+
+    return contact
+
     """
     Create a contact dictionary.
 
@@ -27,6 +37,12 @@ def create_contact(name, phone, email=""):
 
 
 def add_contact(contacts, name, phone, email=""):
+
+    contact = create_contact(name, phone, email)
+    contacts.append(contact)
+
+    return contact
+
     """
     Add a new contact to the contacts list.
 
@@ -55,6 +71,16 @@ def add_contact(contacts, name, phone, email=""):
 
 
 def find_contact_by_name(contacts, name):
+
+    target = name.lower()
+
+    for c in contacts:
+        if c.get("name", "").lower() == target : #afely gets the contact’s name; if "name" is missing, use "" so it won’t crash
+            return c
+        else:
+            return None
+    
+    
     """
     Find a contact by name (case-insensitive).
 
@@ -77,6 +103,19 @@ def find_contact_by_name(contacts, name):
 
 
 def search_contacts(contacts, search_term):
+
+    term = str(search_term).lower()
+
+    results = [] #empty list to collect all matching contacts
+
+    for c in contacts:
+        name = c.get("name", "").lower() #empty string if contacts name is missing
+        phone = c.get("phone", "").lower()
+
+        if term in name or term in phone:
+            results.append(c)
+
+    return results
     """
     Search for contacts by name or phone (partial match).
 
@@ -103,7 +142,17 @@ def search_contacts(contacts, search_term):
 
 
 def delete_contact(contacts, name):
-    """
+
+    target = name.lower()
+
+    for index, c in enumerate(contacts): #loop over list of contatcs, c current contact dictionary
+        if c.get("name", "").lower() == target : # get the contact’s name ("" if missing), lowercase it, and compare to the target.If equal → we found the contact to delete
+            contacts.pop(index) # remove contact by index from the list
+            return True 
+         
+    return False #no match, failure
+
+    """ 
     Delete a contact by name.
 
     Args:
@@ -128,6 +177,17 @@ def delete_contact(contacts, name):
 
 
 def count_contacts_with_email(contacts):
+
+    count = 0
+
+    for contact in contacts:
+        if "email" in contact and contact ["email"] != "" : 
+            count += 1
+
+    return count
+
+    # chat : return sum(1 for c in contacts if c.get("email", "").strip() != "")
+
     """
     Count how many contacts have an email address.
 
@@ -151,6 +211,19 @@ def count_contacts_with_email(contacts):
 
 
 def get_all_phone_numbers(contacts):
+
+    phones= []
+
+    for contact in contacts:
+        if "phone" in contact:
+            phones.append(contact["phone"])
+        
+        else:
+            phone.append("")
+
+    return phones
+
+    # chat : return [c.get("phone", "") for c in contacts]
     """
     Extract all phone numbers from contacts.
 
@@ -175,6 +248,21 @@ def get_all_phone_numbers(contacts):
 
 
 def sort_contacts_by_name(contacts):
+
+    contacts_copy = list(contacts)
+    
+    def name_key(contact):
+
+        if "name" in contact and isinstance(contact["name"], str) :
+            return contact["name"].lower()
+
+        else:
+            return ""
+
+    contacts_copy.sort(key=name_key)
+    return contacts_copy
+
+    #chat: return sorted(contacts, key=lambda c: c.get("name", "").lower())
     """
     Return a new list of contacts sorted alphabetically by name.
 
@@ -200,6 +288,18 @@ def sort_contacts_by_name(contacts):
 
 
 def contact_exists(contacts, name):
+
+    target = name.lower()
+
+    for contact in contacts: #go through each contact dict
+        contact_name = contact.get("name", "") #looks inside dict contact for key "name", eg if "name" exists alice, assign it to contact_name
+
+        if contact_name.lower() == target:
+            return True
+    return False
+
+    # chat : return find_contact_by_name(contacts, name) is not None
+
     """
     Check if a contact with the given name exists.
 

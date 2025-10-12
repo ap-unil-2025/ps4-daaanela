@@ -1,100 +1,123 @@
-"""
-Problem 1: List Operations and Comprehensions
-Practice working with Python lists - creating, modifying, filtering, and transforming them.
-"""
+
+#Problem 1: List Operations and Comprehensions
+#Practice working with Python lists - creating, modifying, filtering, and transforming them.
+
 
 
 def create_number_list(start, end):
-    """
-    Create a list of numbers from start to end (inclusive).
 
-    Args:
-        start (int): Starting number
-        end (int): Ending number
+    return list(range(start, end + 1)) #+1 since range excludes the last value
 
-    Returns:
-        list: List of numbers from start to end
+    
+    #Create a list of numbers from start to end (inclusive).
 
-    Example:
-        >>> create_number_list(1, 5)
-        [1, 2, 3, 4, 5]
-    """
+    #Args:
+        #start (int): Starting number
+        #end (int): Ending number
+
+    #Returns:
+        #list: List of numbers from start to end
+
+    #Example:
+       # >>> create_number_list(1, 5)
+        #[1, 2, 3, 4, 5]
+    
     # TODO: Implement this function
     # Hint: Use range() and convert to list
     pass
 
 
 def filter_even_numbers(numbers):
-    """
-    Return a new list containing only the even numbers.
 
-    Args:
-        numbers (list): List of integers
+    even_numbers = []
+    for n in numbers:
+        if n % 2 == 0:
+            even_numbers.append(n)
+    return even_numbers
 
-    Returns:
-        list: List of even numbers only
+    # or return [ n for n in numbers if n % 2 == 0]
 
-    Example:
-        >>> filter_even_numbers([1, 2, 3, 4, 5, 6])
-        [2, 4, 6]
-    """
+    
+    #Return a new list containing only the even numbers.
+
+    #Args:
+        #numbers (list): List of integers
+
+    #Returns:
+        #list: List of even numbers only
+
+    #Example:
+       #>>> filter_even_numbers([1, 2, 3, 4, 5, 6])
+        #[2, 4, 6]
+    
     # TODO: Implement this function
     # You can use a loop or list comprehension
     pass
 
 
 def square_numbers(numbers):
-    """
-    Return a new list with each number squared.
 
-    Args:
-        numbers (list): List of numbers
+    return [n**2 for n in numbers]
 
-    Returns:
-        list: List where each element is squared
+    #Return a new list with each number squared.
 
-    Example:
-        >>> square_numbers([1, 2, 3, 4])
-        [1, 4, 9, 16]
-    """
+   # Args:
+       # numbers (list): List of numbers
+
+    #Returns:
+       # list: List where each element is squared
+
+    #Example:
+        #>>> square_numbers([1, 2, 3, 4])
+        #[1, 4, 9, 16]
+   
     # TODO: Implement this function
     # Hint: Try a list comprehension!
     pass
 
 
 def find_max_min(numbers):
-    """
-    Find the maximum and minimum values in a list.
 
-    Args:
-        numbers (list): List of numbers
+    return (max(numbers), min(numbers))
+   
+    #Find the maximum and minimum values in a list.
 
-    Returns:
-        tuple: (max_value, min_value)
+    #Args:
+        #numbers (list): List of numbers
 
-    Example:
-        >>> find_max_min([3, 1, 4, 1, 5, 9, 2, 6])
-        (9, 1)
-    """
+    #Returns:
+        #tuple: (max_value, min_value)
+
+    #Example:
+        #>>> find_max_min([3, 1, 4, 1, 5, 9, 2, 6])
+        #(9, 1)
+    
     # TODO: Implement this function
     # You can use max() and min() built-in functions
     pass
 
 
 def remove_duplicates(items):
-    """
-    Remove duplicate items from a list while preserving order.
+    result= [] #new empty list
 
-    Args:
-        items (list): List that may contain duplicates
+    for item in items:
+        if item not in result:
+            result.append(item) #if its not already in result, add it
+    return result 
+    
 
-    Returns:
-        list: List with duplicates removed
+    #Remove duplicate items from a list while preserving order.
 
-    Example:
-        >>> remove_duplicates([1, 2, 2, 3, 4, 3, 5])
-        [1, 2, 3, 4, 5]
-    """
+    #Args:
+        #items (list): List that may contain duplicates
+
+    #Returns:
+        #list: List with duplicates removed
+
+    #Example:
+        #>>> remove_duplicates([1, 2, 2, 3, 4, 3, 5])
+        #[1, 2, 3, 4, 5]
+    
     # TODO: Implement this function
     # Hint: You can use a loop and check if item is already in result list
     # Or convert to set and back to list (but this doesn't preserve order)
@@ -102,68 +125,100 @@ def remove_duplicates(items):
 
 
 def merge_lists(list1, list2):
-    """
-    Merge two lists, alternating elements from each.
-    If one list is longer, append remaining elements.
 
-    Args:
-        list1 (list): First list
-        list2 (list): Second list
+    result = []
+    max_len = max(len(list1), len(list2)) #length of longer list
 
-    Returns:
-        list: Merged list with alternating elements
+    # Loop  to the longest list’s length
+    for i in range(max_len):
+        if i < len(list1):
+            result.append(list1[i])
+        if i < len(list2):
+            result.append(list2[i])
 
-    Example:
-        >>> merge_lists([1, 3, 5], [2, 4, 6])
-        [1, 2, 3, 4, 5, 6]
-        >>> merge_lists([1, 2], [10, 20, 30, 40])
-        [1, 10, 2, 20, 30, 40]
-    """
+    return result
+
+   
+    #Merge two lists, alternating elements from each.
+    #If one list is longer, append remaining elements.
+
+    #Args:
+        #list1 (list): First list
+        #list2 (list): Second list
+
+    #Returns:
+        #list: Merged list with alternating elements
+
+   # Example:
+        #>>> merge_lists([1, 3, 5], [2, 4, 6])
+        #[1, 2, 3, 4, 5, 6]
+        #>>> merge_lists([1, 2], [10, 20, 30, 40])
+        #[1, 10, 2, 20, 30, 40]
+   
     # TODO: Implement this function
     # Hint: Use a loop with index, handle different lengths
     pass
 
 
 def list_statistics(numbers):
-    """
-    Calculate statistics for a list of numbers.
-
-    Args:
-        numbers (list): List of numbers
-
-    Returns:
-        dict: Dictionary with keys 'sum', 'average', 'count', 'max', 'min'
-
-    Example:
-        >>> list_statistics([1, 2, 3, 4, 5])
-        {'sum': 15, 'average': 3.0, 'count': 5, 'max': 5, 'min': 1}
-    """
     if not numbers:
         return None
+    
+    total = sum(numbers)
+    count = len(numbers)
+    average = total / count
+    maximum = max(numbers)
+    minimum = min(numbers)
+
+    return {
+        "sum" : total,
+        "average" : average,
+        "count" : count,
+        "max" : maximum,
+        "min" : minimum
+    }
+
+   
+    #Calculate statistics for a list of numbers.
+
+   # Args:
+        #numbers (list): List of numbers
+
+    #Returns:
+        #dict: Dictionary with keys 'sum', 'average', 'count', 'max', 'min'
+
+    #Example:
+        #>>> list_statistics([1, 2, 3, 4, 5])
+        #{'sum': 15, 'average': 3.0, 'count': 5, 'max': 5, 'min': 1}
+   
 
     # TODO: Implement this function
     # Calculate and return a dictionary with the statistics
     pass
 
 
-def chunk_list(items, chunk_size):
-    """
-    Split a list into chunks of specified size.
+def chunk_list(items, chunk_size): #chunk size: list:itmes split into smaller sublists chunks of a given chunk_size
+     return [items[i : i + chunk_size] for i in range(0, len(items), chunk_size)]
+     # list[start : end], range(start, stop, step)
+   
 
-    Args:
-        items (list): List to split
-        chunk_size (int): Size of each chunk
+    #Split a list into chunks of specified size.
 
-    Returns:
-        list: List of lists (chunks)
+    #Args:
+        #items (list): List to split
+        #chunk_size (int): Size of each chunk
 
-    Example:
-        >>> chunk_list([1, 2, 3, 4, 5, 6, 7], 3)
-        [[1, 2, 3], [4, 5, 6], [7]]
-    """
+    #Returns:
+        #list: List of lists (chunks)
+
+    #Example:
+        #>>> chunk_list([1, 2, 3, 4, 5, 6, 7], 3)
+        #[[1, 2, 3], [4, 5, 6], [7]]
+   
     # TODO: Implement this function
     # Hint: Use list slicing in a loop
-    pass
+     pass
+    
 
 
 # Test cases
